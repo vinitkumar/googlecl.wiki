@@ -1,1 +1,1 @@
-Welcome to the googlecl wiki!
+Welcome to GoogleCL Wiki, Check out the pages for more information.
