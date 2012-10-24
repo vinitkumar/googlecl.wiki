@@ -1,22 +1,22 @@
-*Services
-*Blogger
-*Calendar
-*Contacts
-*Docs
-*Picasa
-*YouTube
-*The List task
-*Options
-*Tags
-*Date
+* Services
+* Blogger
+* Calendar
+* Contacts
+* Docs
+* Picasa
+* YouTube
+* The List task
+* Options
+* Tags
+*  Date
 ##Configuration
 
 Search, Plus, Gmail, etc.
 
 ##Some terminology:
 
-*service - The Google service being used (Picasa, Blogger, etc.)
-*task - The task that the service will be doing (tag, post, delete, etc.)
+* service - The Google service being used (Picasa, Blogger, etc.)
+* task - The task that the service will be doing (tag, post, delete, etc.)
 You can also access help by typing 
 `$ google help` or help on a specific service with $ `google help <service>`. For help with available options and what they mean, use `$ google --help`
 
@@ -30,70 +30,70 @@ You can access a list of available tasks and their options with the "help" comma
 ##Blogger
 Common options:
 
-*blog: If you have multiple blogs, you can indicate which one to use. The value you give here the is saved in your config file for future use, if your config file does not already contain an entry for "blog". See ConfigurationOptions.
+* blog: If you have multiple blogs, you can indicate which one to use. The value you give here the is saved in your config file for future use, if your config file does not already contain an entry for "blog". See ConfigurationOptions.
 
 ##Tasks:
 
-*delete: Delete posts. delete --title "Silly post number [0-9]*"
-*list: List posts. list title,url-site
-*post: Upload posts. post --tags "GoogleCL, awesome" "Here's a really short post. The next posts will be much longer!" ~/blog/2010/may/*
-*tag: Label posts tag --title "Dev post" --tags "Python, software"
-Note: You can use --owner to specify another user's blog when listing posts, but you have to provide a *Blogger ID (the number in http://www.blogger.com/profile/NUMBER), not the Google account name.
+* delete: Delete posts. delete --title "Silly post number [0-9]*"
+* list: List posts. list title,url-site
+* post: Upload posts. post --tags "GoogleCL, awesome" "Here's a really short post. The next posts will be much longer!" ~/blog/2010/may/*
+* tag: Label posts tag --title "Dev post" --tags "Python, software"
+Note: You can use --owner to specify another user's blog when listing posts, but you have to provide a *  *  * Blogger ID (the number in http://www.blogger.com/profile/NUMBER), not the Google account name.
 
 ##Calendar
 Common options:
 
-*cal: Specify the name of the calendar. This can be a regular expression. If this option is not given, the primary calendar is used.
-*date: Specify a date, or date range, to retrieve events from for listing or deletion. This will not (yet) do anything for the add task. Dates are inclusive, so --date 2010-06-23,2010-06-25 will include the 23rd, 24th, and 25th of June.
-*reminder: (for add task only) Add a reminder to the events being added, one per default reminder type in your calendar settings. Default is in minutes, though you can say something like --reminder 2h for reminder(s) two hours beforehand, --reminder 1d for one day, etc.
+* cal: Specify the name of the calendar. This can be a regular expression. If this option is not given, the primary calendar is used.
+* date: Specify a date, or date range, to retrieve events from for listing or deletion. This will not (yet) do anything for the add task. Dates are inclusive, so --date 2010-06-23,2010-06-25 will include the 23rd, 24th, and 25th of June.
+* reminder: (for add task only) Add a reminder to the events being added, one per default reminder type in your calendar settings. Default is in minutes, though you can say something like --reminder 2h for reminder(s) two hours beforehand, --reminder 1d for one day, etc.
 
 #Tasks:
 
-*add: Add event to calendar. add "Dinner party with George tomorrow at 6pm" --reminder 1h
-*delete: Delete an event. delete --cal "GoogleCL dev cal" --title "Release.*"
-*list: List events. list --date 2010-06-01,2010-06-30
+* add: Add event to calendar. add "Dinner party with George tomorrow at 6pm" --reminder 1h
+* delete: Delete an event. delete --cal "GoogleCL dev cal" --title "Release.*"
+* list: List events. list --date 2010-06-01,2010-06-30
 today: List events for today only. today
-Note: The add task uses the 'Quick Add' feature, which you can read about here Warning: Because the add task *uses 'Quick Add', it will not work for non-English calendars. See  Issue 211 .
+Note: The add task uses the 'Quick Add' feature, which you can read about here Warning: Because the add task * uses 'Quick Add', it will not work for non-English calendars. See  Issue 211 .
 
 ##Contacts
 Tasks:
 
-*add: Add contacts. add "Jim Raynor, jimmy@noreaster.com" contacts.csv
-*delete: Delete contacts. delete --title Jerkface
-*list: List contacts. list name,email --title ".*bob.*" > the_bobs.csv
-*add-groups: Add contact groups. add-groups "Work" "Friends"
-*delete-groups: Delete contact groups. delete-groups "Friends"
-*list-groups: List contact groups. list-groups "my group"
+* add: Add contacts. add "Jim Raynor, jimmy@noreaster.com" contacts.csv
+* delete: Delete contacts. delete --title Jerkface
+* list: List contacts. list name,email --title ".*bob.*" > the_bobs.csv
+* add-groups: Add contact groups. add-groups "Work" "Friends"
+* delete-groups: Delete contact groups. delete-groups "Friends"
+* list-groups: List contact groups. list-groups "my group"
 
 ##Docs
 Common options:
 
-*format: Force docs to use the extension you provide.
-*folder: Specify a folder on Docs to search in or upload to.
+* format: Force docs to use the extension you provide.
+* folder: Specify a folder on Docs to search in or upload to.
 
 ##Tasks:
 
-*delete: Delete docs. delete --title "Evidence"
-*edit: Edit or view a document. edit --title "Shopping list" --editor vim
-*get: Download docs. get --title "Homework [0-9]*"
-*list: List documents. list title,url-direct --delimiter ": "
-*upload: Upload documents. upload the_bobs.csv ~/work/docs_to_share
+* delete: Delete docs. delete --title "Evidence"
+* edit: Edit or view a document. edit --title "Shopping list" --editor vim
+* get: Download docs. get --title "Homework [0-9]*"
+* list: List documents. list title,url-direct --delimiter ": "
+* upload: Upload documents. upload the_bobs.csv ~/work/docs_to_share
 
 Note: Uploading arbitrary files is only possible for Apps Premier customers, using the --no-convert option. See the FAQ.
 
 ##Picasa
 Common options:
 
-*owner: Owner of the albums you want to deal with. This will work with all tasks but create and delete. For example, to download bob's album, add --owner bob to the "get" task. To post to your friend's album that she shared with you, add --owner your_friend to the "post" task.
+* owner: Owner of the albums you want to deal with. This will work with all tasks but create and delete. For example, to download bob's album, add --owner bob to the "get" task. To post to your friend's album that she shared with you, add --owner your_friend to the "post" task.
 
 ##Tasks:
 
-*create: Create an album. create --title "Summer Vacation 2009" --tags Vermont ~/photos/vacation2009/*
-*delete: Delete photos or albums. delete --title "Stupid album"
-*get: Download photos. get --title "My Album" /path/to/download/folder
-*list: List photos or albums. list title,url-direct --query "A tag"
-*post: Add photos to an album. post --title "Summer Vacation 2008" ~/old_photos/*.jpg
-*tag: Tag photos. tag --title "Album I forgot to tag" --tags oops
+* create: Create an album. create --title "Summer Vacation 2009" --tags Vermont ~/photos/vacation2009/*
+* delete: Delete photos or albums. delete --title "Stupid album"
+* get: Download photos. get --title "My Album" /path/to/download/folder
+* list: List photos or albums. list title,url-direct --query "A tag"
+* post: Add photos to an album. post --title "Summer Vacation 2008" ~/old_photos/*.jpg
+* tag: Tag photos. tag --title "Album I forgot to tag" --tags oops
 
 ##YouTube
 Common options:
@@ -119,10 +119,10 @@ If there's a category you frequently classify your videos as, I'd recommend stic
 
 ##Tasks:
 
-*delete: Delete videos. delete --title ".*"
-*list: List your videos. list
-*post: Post a video. post --category Education --devtags GoogleCL killer_robots.avi
-*tag: Tag videos. tag -n ".*robot.*" --tags robot
+* delete: Delete videos. delete --title ".*"
+* list: List your videos. list
+* post: Post a video. post --category Education --devtags GoogleCL killer_robots.avi
+* tag: Tag videos. tag -n ".*robot.*" --tags robot
 The List task
 The list task can be given additional arguments to specify what exactly is being listed. For example,
 
@@ -132,52 +132,52 @@ will output those fields, in that order, with ": " as a delimiter. Valid values 
 
 ##Common (all services):
 
-*'summary' - summary text. Includes Picasa captions.
-*'title', 'name' - displayed title or name.
-*'url' - treated as 'url-direct' or 'url-site' depending on setting in preferences file. See the note at the end of this section.
-*'url-site' - url of the site associated with the resource.
-*'url-direct' - url directly to the resource.
-*'xml' - dump the XML representation of the result.
+* 'summary' - summary text. Includes Picasa captions.
+* 'title', 'name' - displayed title or name.
+* 'url' - treated as 'url-direct' or 'url-site' depending on setting in preferences file. See the note at the end of this section.
+* 'url-site' - url of the site associated with the resource.
+* 'url-direct' - url directly to the resource.
+* 'xml' - dump the XML representation of the result.
 
 ##Blogger:
 
-*'author' - author of the post
+* 'author' - author of the post
 
 ##Calendar:
 
-*'when' - when an event takes place.
-*'where' - where the event takes place.
+* 'when' - when an event takes place.
+* 'where' - where the event takes place.
 
 ##Contacts:
 
-*'address', 'where' - postal addresses.
-*'birthday', 'bday' - birthday.
-*'email' - email address(es).
-*'event', 'dates', 'when' - events such as birthdays, anniversaries, etc.
-*'im' - instant messanger handles.
-*'name' - full name.
-*'nickname' - nickname.
-*'notes' - notes on a contact.
-*'organization', 'company' - company or organization.
-*'phone_number', 'phone' - phone numbers.
-*'relation' - names of relations, such as manager, spouse, etc.
-*'title', 'org_title' - job title.
-*'user_defined', 'other' - custom labels.
-*'website', 'links' - websites and links.
+* 'address', 'where' - postal addresses.
+* 'birthday', 'bday' - birthday.
+* 'email' - email address(es).
+* 'event', 'dates', 'when' - events such as birthdays, anniversaries, etc.
+* 'im' - instant messanger handles.
+* 'name' - full name.
+* 'nickname' - nickname.
+* 'notes' - notes on a contact.
+* 'organization', 'company' - company or organization.
+* 'phone_number', 'phone' - phone numbers.
+* 'relation' - names of relations, such as manager, spouse, etc.
+* 'title', 'org_title' - job title.
+* 'user_defined', 'other' - custom labels.
+* 'website', 'links' - websites and links.
 
 ##Picasa:
 
-*'distance' - distance between the camera and object.
-*'ev' - exposure value.
-*'exposure', 'shutter', 'speed' - Exposure time used.
-*'flash' - whether flash was used or not.
-*'focallength' - focal length used.
-*'fstop' - fstop value.
-*'imageUniqueId', 'id' - EXIF unique image ID.
-*'iso' - ISO equivalent value of the film speed.
-*'make' - make of the camera.
-*'model' - camera model.
-*'time', 'when' - timestamp of when the photo was taken (in milliseconds since 1/1/1970).
+* 'distance' - distance between the camera and object.
+* 'ev' - exposure value.
+* 'exposure', 'shutter', 'speed' - Exposure time used.
+* 'flash' - whether flash was used or not.
+* 'focallength' - focal length used.
+* 'fstop' - fstop value.
+* 'imageUniqueId', 'id' - EXIF unique image ID.
+* 'iso' - ISO equivalent value of the film speed.
+* 'make' - make of the camera.
+* 'model' - camera model.
+* 'time', 'when' - timestamp of when the photo was taken (in milliseconds since 1/1/1970).
 
 The difference between 'url-site' and 'url-direct' is best exemplified by a picasa photo: 'url-site' gives a link to the photo in the user's album, 'url-direct' gives a link to the image url. If 'url-direct' is specified but is not applicable, 'url-site' is placed in its stead, and vice-versa.
 
