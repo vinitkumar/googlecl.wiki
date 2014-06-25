@@ -1,17 +1,21 @@
-* Services
-* Blogger
-* Calendar
-* Contacts
-* Docs
-* Picasa
-* YouTube
-* The List task
-* Options
-* Tags
-*  Date
-##Configuration
-
-Search, Plus, Gmail, etc.
+* [Services](#services)
+  * [Blogger](#blogger)
+  * [Calendar](#calender)
+  * [Contacts](#contacts)
+  * [Docs](#docs)
+  * [Picasa](#picasa)
+  * [YouTube](#youtube)
+* [The List task](#the-list-task)
+  * [Common (all services)](#common-all-services)
+  * [Blogger](#blogger-1)
+  * [Calendar](#calender-1)
+  * [Contacts](#contacts-1)
+  * [Picasa](#picasa-1)
+* [Options](#options)
+  * [Tags](#tags)
+  * [Date](#date)
+* [Configuration](#configuration)
+* [Search, Plus, Gmail, etc.](#search-plus-gmail-etc)
 
 ##Some terminology:
 
@@ -32,7 +36,7 @@ Common options:
 
 * blog: If you have multiple blogs, you can indicate which one to use. The value you give here the is saved in your config file for future use, if your config file does not already contain an entry for "blog". See ConfigurationOptions.
 
-##Tasks:
+###Tasks:
 
 * delete: Delete posts. delete --title "Silly post number [0-9]*"
 * list: List posts. list title,url-site
@@ -47,7 +51,7 @@ Common options:
 * date: Specify a date, or date range, to retrieve events from for listing or deletion. This will not (yet) do anything for the add task. Dates are inclusive, so --date 2010-06-23,2010-06-25 will include the 23rd, 24th, and 25th of June.
 * reminder: (for add task only) Add a reminder to the events being added, one per default reminder type in your calendar settings. Default is in minutes, though you can say something like --reminder 2h for reminder(s) two hours beforehand, --reminder 1d for one day, etc.
 
-#Tasks:
+###Tasks:
 
 * add: Add event to calendar. add "Dinner party with George tomorrow at 6pm" --reminder 1h
 * delete: Delete an event. delete --cal "GoogleCL dev cal" --title "Release.*"
@@ -56,7 +60,8 @@ today: List events for today only. today
 Note: The add task uses the 'Quick Add' feature, which you can read about here Warning: Because the add task * uses 'Quick Add', it will not work for non-English calendars. See  Issue 211 .
 
 ##Contacts
-Tasks:
+
+###Tasks:
 
 * add: Add contacts. add "Jim Raynor, jimmy@noreaster.com" contacts.csv
 * delete: Delete contacts. delete --title Jerkface
@@ -71,7 +76,7 @@ Common options:
 * format: Force docs to use the extension you provide.
 * folder: Specify a folder on Docs to search in or upload to.
 
-##Tasks:
+###Tasks:
 
 * delete: Delete docs. delete --title "Evidence"
 * edit: Edit or view a document. edit --title "Shopping list" --editor vim
@@ -86,7 +91,7 @@ Common options:
 
 * owner: Owner of the albums you want to deal with. This will work with all tasks but create and delete. For example, to download bob's album, add --owner bob to the "get" task. To post to your friend's album that she shared with you, add --owner your_friend to the "post" task.
 
-##Tasks:
+###Tasks:
 
 * create: Create an album. create --title "Summer Vacation 2009" --tags Vermont ~/photos/vacation2009/*
 * delete: Delete photos or albums. delete --title "Stupid album"
@@ -117,20 +122,22 @@ Sports	 Sports
 Travel & Events	 Travel
 If there's a category you frequently classify your videos as, I'd recommend sticking a default value in your config file
 
-##Tasks:
+###Tasks:
 
 * delete: Delete videos. delete --title ".*"
 * list: List your videos. list
 * post: Post a video. post --category Education --devtags GoogleCL killer_robots.avi
 * tag: Tag videos. tag -n ".*robot.*" --tags robot
-The List task
+
+
+##The List task
 The list task can be given additional arguments to specify what exactly is being listed. For example,
 
 `$ google <service> list field1,field2,field3 --delimiter ": "`
 
 will output those fields, in that order, with ": " as a delimiter. Valid values for <field1> etc. are dependent on the service being used.
 
-##Common (all services):
+###Common (all services):
 
 * 'summary' - summary text. Includes Picasa captions.
 * 'title', 'name' - displayed title or name.
@@ -139,11 +146,11 @@ will output those fields, in that order, with ": " as a delimiter. Valid values 
 * 'url-direct' - url directly to the resource.
 * 'xml' - dump the XML representation of the result.
 
-##Blogger:
+###Blogger:
 
 * 'author' - author of the post
 
-##Calendar:
+###Calendar:
 
 * 'when' - when an event takes place.
 * 'where' - where the event takes place.
@@ -165,7 +172,7 @@ will output those fields, in that order, with ": " as a delimiter. Valid values 
 * 'user_defined', 'other' - custom labels.
 * 'website', 'links' - websites and links.
 
-##Picasa:
+###Picasa:
 
 * 'distance' - distance between the camera and object.
 * 'ev' - exposure value.
@@ -207,13 +214,14 @@ There is another example of how options are filled in over at ExampleScripts, pl
 
 Here are some more details on the trickier options you can specify.
 
-Tags
+###Tags
 The tags option will let you both add and remove tags / labels. Here are some examples:
 
 'tag1, tag2, tag3': Add tag1, tag2, and tag3 to the item's tags
 '-tag1, tag4': Remove tag1, add tag4
 '-- tag5': Remove all tags, then add tag5
-Date
+
+###Date
 The behavior given here is applicable to the calendar service.
 
 `'2010-06-01': Specify June 1st, 2010
@@ -225,7 +233,7 @@ Note that the delete task will still interpret 'date,' and ',date' identically.
 ##Configuration
 GoogleCL also incorporates a configuration file that you can use to customize its behavior, including automatic determination of command line options. Take a look at ConfigurationOptions for documentation on the configuration file.
 
-Search, Plus, Gmail, etc.
+##Search, Plus, Gmail, etc.
 We'd love to support more Google services with GoogleCL, but we're currently limited by the availability of gdata APIs.
 
 Before hacking in our own services, it's probably best if we encourage the gdata teams to add new services (and python interfaces to those new APIs) first.
