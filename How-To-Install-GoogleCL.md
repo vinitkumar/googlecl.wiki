@@ -1,12 +1,13 @@
 _Please note that we haven't tried all of these methods, and there may be a package/port in your distribution's package manager that we're not aware of. If something seems amiss, ask around on the mailing list, or file an issue in the tracker._
 
-##Dependencies
-###Python 2.5 or 2.6
-####gdata
+## Dependencies
+### Python 2.5 or 2.6
+#### gdata
+
 While we've made efforts to be backwards compatible all the way back to gdata 1.2.4, there are a few things that will not work. If you're having trouble, see the troubleshooting guide.
 
-##All systems
-###From source
+## All systems
+### From source
 Fortunately, installing GoogleCL is super easy, because it's all Python. Download the latest .tar.gz, unpack it, and run setup.py to install it system wide or just run it from the src/ directory. -- Note: as of February 2, 2012, docs are broken with the .tar.gz versions of GoogleCL. If you need docs support, checkout GoogleCL from svn.
 
 ```
@@ -24,7 +25,7 @@ cd src/
 ./google
 ```
 
-###PyPi (The Cheeseshop)
+### PyPi (The Cheeseshop)
 There are a few ways to access the cheeseshop:
 
 ```
@@ -33,8 +34,8 @@ pip: pip install googlecl
 PyPM: pypm install googlecl
 ```
 
-###GNU/Linux
-####Debian and company (e.g. Ubuntu)
+### GNU/Linux
+#### Debian and company (e.g. Ubuntu)
 Installation should be very simple. Grab the .deb file from the Downloads section, cd to your downloads directory, and run
 
 `sudo dpkg -i googlecl*.deb`
@@ -46,7 +47,7 @@ Note that most versions of Ubuntu only come standard with gdata 1.2.4, so you ma
 "Editing documents is not supported for gdata-python-client < 2.0"
 If you need to use tasks unsupported by gdata-1.2, you'll need to manually install a newer version of the gdata and gdata python libraries.
 
-###Mac
+### Mac
 Someone on reddit says that it's available via macports:
 
 `sudo port install googlecl`
@@ -60,15 +61,15 @@ brew install pip
 pip install googlecl
 ```
 
-###Windows
-####0.9.8 and up
+### Windows
+#### 0.9.8 and up
 The zip file available in the Downloads section contains an executable called "google" that you can run from inside that folder. Running it will bring up the interactive shell prompt (> ) where you can enter commands such as docs list or blogger post "Hello World!"
 
 If it crashes, does nothing, or says "MCVCR71.dll not found" you may need a DLL from Microsoft installed via this tool.
 
-####0.9.7 and earlier
+#### 0.9.7 and earlier
 Isaac Truett wrote up a HOWTO on his blog: http://publicint.blogspot.com/2010/06/setup-googlecl-on-winxp.html
 
-###FreeBSD
+### FreeBSD
 
 There is a FreeBSD port available under net/googlecl
